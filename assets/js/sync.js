@@ -6,7 +6,7 @@
      diffing against the last synced snapshot, and files go to /api/files.
    ========================================================= */
 (function () {
-  const TOKEN = 'speakup.token';
+  const SESSION_KEY = 'speakup.session';
   const ENTITY = ['students', 'topics', 'clips', 'readings', 'submissions', 'works'];
   const META = ['settings', 'teachers', 'classes', 'attendance', 'sessionDates'];
   let snapshot = {}, timer = null, busy = false, lastFetch = 0, offlineWarned = false;
@@ -39,13 +39,13 @@
     const tk = Sync.token(); if (tk) headers.Authorization = 'Bearer ' + tk;
     if (opts.json !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
     const r = await fetch(path, { method: opts.method || 'GET', headers, body: opts.body, cache: 'no-store' });
-    if (r.status === 401 && tk && path !== 'api/login') { localStorage.removeItem(TOKEN); Store.setSession(null); }
+    if (r.status === 401 && tk && path !== 'api/login') { localStorage.removeItem(SESSION_KEY); Store.setSession(null); }
     return r;
   }
 
   const Sync = {
     active: false,
-    token() { try { return localStorage.getItem(TOKEN); } catch (e) { return null; } },
+    token() { try { return localStorage.getItem(SESSION_KEY); } catch (e) { return null; } },
     api,
 
     async init() {
@@ -101,14 +101,14 @@
       const r = await api('api/login', { method: 'POST', json: { role, id, pin } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'Нэвтрэх үед алдаа гарлаа');
-      localStorage.setItem(TOKEN, j.token);
+      localStorage.setItem(SESSION_KEY, j.token);
       await this.load();
     },
 
     async logout() {
       await this.flush(true);
       try { await api('api/logout', { method: 'POST' }); } catch (e) { }
-      localStorage.removeItem(TOKEN);
+      localStorage.removeItem(SESSION_KEY);
       await this.loadPublic();
     },
 

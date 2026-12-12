@@ -1,4 +1,7 @@
 data/
 __pycache__/
+.env
+.env.*
+!.env.example
 *.pptx
 *.mp4

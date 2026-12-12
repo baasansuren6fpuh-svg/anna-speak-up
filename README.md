@@ -24,9 +24,9 @@ python server.py
 ```bash
 pip install -r requirements.txt
 # Windows PowerShell:
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
+$env:ANTHROPIC_API_KEY = "<your-api-key>"
 # macOS / Linux:
-export ANTHROPIC_API_KEY="sk-ant-..."
+export ANTHROPIC_API_KEY="<your-api-key>"
 python server.py
 ```
 Терминалд `AI: Claude connected (claude-opus-5-5)` гэж гарвал бодит AI идэвхжсэн. Загварыг `SPEAKUP_MODEL` орчны хувьсагчаар солих боломжтой.
