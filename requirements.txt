@@ -1,0 +1,2 @@
+# Only needed for the real AI features (server.py). The site works without it in demo mode.
+anthropic>=1.15
