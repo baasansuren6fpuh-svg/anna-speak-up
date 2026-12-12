@@ -369,7 +369,7 @@ def bind(host, port, tries=20):
 
 def main():
     p = argparse.ArgumentParser(description="SPEAK UP! local server")
-    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--host", default="0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
     p.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
     p.add_argument("--db", default=os.environ.get("SPEAKUP_DB", os.path.join(BASE, "data", "speakup.db")))
     a = p.parse_args()

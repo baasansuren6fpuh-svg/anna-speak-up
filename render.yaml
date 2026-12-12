@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: anna-speak-up
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --host 0.0.0.0
